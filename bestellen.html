@@ -433,7 +433,7 @@ klik op de kaft om de flaptekst te lezen
 
 <input type="tel" name="Telefoonnummer" placeholder="Telefoonnummer (voor betaalverzoek)" required>
 
-<input type="email" name="E-mail" placeholder="E-mailadres" required>
+<input type="email" name="email" placeholder="E-mailadres" required>
 
 <div class="form-section">
 
@@ -543,11 +543,15 @@ method:this.method,
 body:new FormData(this),
 headers:{'Accept':'application/json'}
 })
-.then(()=>{
+.then(async(response)=>{
+const result=await response.json().catch(()=>({}));
+if(!response.ok || result?.errors?.length || result?.ok===false){
+throw new Error('Bestelling niet bevestigd door Formspree');
+}
 window.location.href='bedankt.html';
 })
 .catch(()=>{
-alert('Er ging iets mis. Probeer het opnieuw.');
+alert('Je bestelling kon niet worden bevestigd. Je ingevulde gegevens zijn behouden. Probeer het opnieuw of neem contact op via de contactpagina.');
 });
 
 });

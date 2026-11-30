@@ -62,6 +62,12 @@
 .review-consent .review-consent-label span{flex:1;min-width:0}
 .review-consent .consent-caption{font-size:.82rem;color:#61758a;margin:4px 0 0 31px;line-height:1.5}
 .review-consent[hidden]{display:none!important}
+
+/* Validatie: dezelfde rode veldmarkering als het contactformulier. */
+#reviewForm input[aria-invalid="true"],#reviewForm select[aria-invalid="true"],#reviewForm textarea[aria-invalid="true"],#reviewForm .star-picker[aria-invalid="true"]{border-color:var(--red);outline-color:var(--red)}
+#reviewForm .star-picker[aria-invalid="true"]:focus{outline:2px solid var(--red);outline-offset:2px}
+#reviewForm #reviewParentConsent[aria-invalid="true"] .review-consent-label{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+#reviewForm .form-status.validation-error{border:2px solid #eec16b;background:#fff9e8;color:#754600;padding:13px 15px;font-weight:700}
 </style><script defer src="assets/analytics-consent.js"></script>
 
 <!-- B&B V20 — uniforme mobiele overgang van blauwe hero naar inhoud -->
@@ -234,11 +240,59 @@ reviewSender.addEventListener('change',updateGuardianConsent);
 updateGuardianConsent();
 const demo=!(new Set(['bestelboefenbrommie.nl','www.bestelboefenbrommie.nl']).has(location.hostname.toLowerCase()) && location.pathname==='/reviews.html');
 if(demo){document.getElementById('demoNote').classList.add('show');submit.textContent='Voorbeeld – verzenden uitgeschakeld';}
-function fail(msg){status.textContent=msg;status.classList.add('show');status.scrollIntoView({behavior:'smooth',block:'center'});}
-form.addEventListener('submit',async (e)=>{e.preventDefault();status.classList.remove('show');
+function fail(msg){status.textContent=msg;status.classList.remove('validation-error');status.classList.add('show');status.scrollIntoView({behavior:'smooth',block:'center'});}
+const starGroup=document.getElementById('sterren');
+function validateReview(form,guardianAgreement,guardianSection,starGroup){
+ const problems=[];
+ const definitions=[
+  ['reviewWie','Kies wie je bent.'],
+  ['reviewEmail','Vul een geldig e-mailadres in.'],
+  ['reviewInzender','Kies wie de review verstuurt.']
+ ];
+ function mark(element,invalid){
+  if(invalid)element.setAttribute('aria-invalid','true');
+  else element.removeAttribute('aria-invalid');
+ }
+ function checkField(id,message){
+  const field=form.querySelector('#'+id);
+  const invalid=!field.value.trim()||!field.validity.valid||(id==='reviewTekst'&&field.value.trim().length<5);
+  mark(field,invalid);
+  if(invalid)problems.push({field,message});
+ }
+ definitions.forEach(([id,message])=>checkField(id,message));
+ const guardianInvalid=guardianAgreement.required&&!guardianAgreement.checked;
+ mark(guardianAgreement,guardianInvalid);mark(guardianSection,guardianInvalid);
+ if(guardianInvalid)problems.push({field:guardianAgreement,message:'Vink de toestemming van de ouder of verzorger aan.'});
+ const starsInvalid=!form.querySelector('input[name="Sterren"]:checked');
+ mark(starGroup,starsInvalid);
+ if(starsInvalid)problems.push({field:starGroup,message:'Kies eerst het aantal sterren voor je review.'});
+ checkField('reviewTekst','Schrijf een review van minimaal 5 tekens.');
+ return problems;
+}
+let validationAttempted=false;
+function refreshValidation(focusFirst=false){
+ const problems=validateReview(form,guardianAgreement,guardianSection,starGroup);
+ if(problems.length){
+  status.textContent=problems[0].message;
+  status.classList.add('show','validation-error');
+  if(focusFirst)problems[0].field.focus();
+  return false;
+ }
+ if(status.classList.contains('validation-error')){
+  status.classList.remove('show','validation-error');
+  status.textContent='';
+ }
+ return true;
+}
+function onFieldChange(){if(validationAttempted)refreshValidation();}
+form.addEventListener('input',onFieldChange);
+form.addEventListener('change',onFieldChange);
+form.addEventListener('submit',async (e)=>{e.preventDefault();status.classList.remove('show','validation-error');
+validationAttempted=true;
+if(!refreshValidation(true))return;
+validationAttempted=false;
 if(demo){fail('Dit is een ontwerpvoorbeeld. Er is geen review verstuurd.');return;}
 if(!form.reportValidity())return;
-const stars=form.querySelector('input[name="Sterren"]:checked');if(!stars){fail('Kies eerst het aantal sterren voor je review.');document.getElementById('sterren').focus();return;}
 submit.disabled=true;submit.textContent='Review verzenden…';
 try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});const data=await response.json().catch(()=>({}));if(!response.ok||data.errors?.length)throw new Error('Niet verwerkt');window.location.assign('bedankt-review.html');}
 catch(err){submit.disabled=false;submit.textContent='Verstuur je review ↗';fail('Je review kon niet worden verstuurd. Probeer het later opnieuw. De ingevulde tekst blijft staan.');}

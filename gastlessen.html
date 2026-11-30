@@ -163,6 +163,12 @@
   }
 }
 </style>
+<style>
+/* Mobiel: aanvullende reiskosten na het tarievenoverzicht. */
+@media (max-width: 820px) {
+  #tarieven .pricing-inner > .pricing-note { margin-top: 0; }
+}
+</style>
 </head><body>
 
 <div class="notice" id="priceNotice">Nu verkrijgbaar: Boef & Brommie voor € 23,95.</div>
@@ -200,4 +206,25 @@
   update();
   control.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 })();
-</script></body></html>
+</script><script>
+(function(){
+  'use strict';
+  const pricing=document.querySelector('#tarieven .pricing-inner');
+  const intro=pricing?.querySelector('.pricing-intro');
+  const table=pricing?.querySelector('.pricing-table');
+  const note=intro?.querySelector('.pricing-note');
+  if(!pricing||!intro||!table||!note)return;
+  const mobile=window.matchMedia('(max-width: 820px)');
+  function placeNote(){
+    if(mobile.matches){
+      if(note.parentElement!==pricing)pricing.insertBefore(note,table.nextSibling);
+    }else if(note.parentElement!==intro){
+      intro.appendChild(note);
+    }
+  }
+  placeNote();
+  if(mobile.addEventListener)mobile.addEventListener('change',placeNote);
+  else mobile.addListener(placeNote);
+})();
+</script>
+</body></html>

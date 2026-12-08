@@ -237,7 +237,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15}h1,h2{font-family:Anton,Impact
           <div class="fields">
             <div class="field"><label for="naam">Naam <span class="required">*</span></label><input id="naam" name="naam" autocomplete="name" placeholder="Hoe heet je?" required maxlength="100"></div>
             <div class="field"><label for="email">E-mailadres <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl" required maxlength="254"></div>
-            <div class="field full"><label for="onderwerp">Waar gaat je bericht over? <span class="required">*</span></label><select id="onderwerp" name="onderwerp" required><option value="" disabled selected>Maak een keuze</option><option>Vraag over het boek</option><option>Gastles aanvragen</option><option>Samenwerken</option><option>Anders</option></select></div>
+            <div class="field full"><label for="onderwerp">Waar gaat je bericht over? <span class="required">*</span></label><select id="onderwerp" name="onderwerp" required><option value="" disabled selected>Maak een keuze</option><option>Vraag over het boek</option><option>Verzendkosten aanvragen</option><option>Gastles aanvragen</option><option>Samenwerken</option><option>Anders</option></select></div>
             <div class="field full"><label for="berichtTekst">Je bericht <span class="required">*</span></label><textarea id="berichtTekst" name="bericht" placeholder="Hoi Gijs, ik wil graag iets vragen over…" required maxlength="3000"></textarea></div>
           </div>
           <p class="micro">Je gegevens worden gebruikt om op je bericht te reageren. <a href="privacy.html">Lees Privacy &amp; cookies</a>.</p>
@@ -278,6 +278,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15}h1,h2{font-family:Anton,Impact
  if(mobileIntro.addEventListener)mobileIntro.addEventListener('change',placeContactIntro);
  else mobileIntro.addListener(placeContactIntro);
  const topic=document.getElementById('onderwerp');
+ if(new URLSearchParams(location.search).get('onderwerp')==='verzendkosten')topic.value='Verzendkosten aanvragen';
  document.querySelectorAll('.topic-card').forEach(b=>b.addEventListener('click',()=>{topic.value=b.dataset.topic;document.getElementById('bericht-formulier').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>topic.focus({preventScroll:true}),350)}));
  const form=document.getElementById('contactForm'),feedback=document.getElementById('formFeedback');
  const sendButton=document.getElementById('previewSend');

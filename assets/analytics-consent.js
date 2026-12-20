@@ -7,7 +7,7 @@
   'use strict';
   var MEASUREMENT_ID = 'G-9CGG9GV25Y';
   var KEY = 'bb_analytics_consent_v1';
-  var ALLOWED_HOSTS = ['bestelboefenbrommie.nl', 'www.bestelboefenbrommie.nl'];
+  var ALLOWED_HOSTS = ['boefenbrommie.nl', 'www.boefenbrommie.nl'];
   var tagStarted = false;
 
   function getSavedChoice() {
@@ -52,7 +52,7 @@
     var names = document.cookie.split(';').map(function (c) { return c.trim().split('=')[0]; });
     names.forEach(function (name) {
       if (!/^_ga(?:_|$)/.test(name)) return;
-      var domains = ['', domain, '.bestelboefenbrommie.nl'];
+      var domains = ['', domain, '.boefenbrommie.nl'];
       domains.forEach(function (d) {
         document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax' + (d ? '; domain=' + d : '');
       });

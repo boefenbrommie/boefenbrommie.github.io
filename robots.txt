@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boefenbrommie.nl/sitemap.xml

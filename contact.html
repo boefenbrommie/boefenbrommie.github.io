@@ -6,7 +6,7 @@
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Heb je een vraag over Boef & Brommie: Slagerij op stelten, wil je een gastles aanvragen of samenwerken? Neem contact op met schrijver Gijs Lanen.">
-<meta name="author" content="Gijs Lanen"><link rel="canonical" href="https://bestelboefenbrommie.nl/contact.html">
+<meta name="author" content="Gijs Lanen"><link rel="canonical" href="https://boefenbrommie.nl/contact.html">
 <title>Contact | Boef & Brommie: Slagerij op stelten</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800;900&family=Lobster+Two:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -283,7 +283,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15}h1,h2{font-family:Anton,Impact
  const form=document.getElementById('contactForm'),feedback=document.getElementById('formFeedback');
  const sendButton=document.getElementById('previewSend');
  const previewPill=document.getElementById('previewPill');
- const liveHosts=new Set(['bestelboefenbrommie.nl','www.bestelboefenbrommie.nl']);
+ const liveHosts=new Set(['boefenbrommie.nl','www.boefenbrommie.nl']);
  const previewMode=!(liveHosts.has(window.location.hostname.toLowerCase()) && window.location.pathname==='/contact.html');
  if(!previewMode){previewPill.hidden=true; document.querySelectorAll('[data-preview-only]').forEach(element=>element.remove());}
  function showFeedback(message,success){
@@ -309,7 +309,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15}h1,h2{font-family:Anton,Impact
      return;
    }
    if(previewMode){
-     showFeedback('Dit is een voorbeeld van de website. Je bericht is niet verzonden. Na publicatie via bestelboefenbrommie.nl kan het contactformulier worden gebruikt.',false);
+     showFeedback('Dit is een voorbeeld van de website. Je bericht is niet verzonden. Na publicatie via boefenbrommie.nl kan het contactformulier worden gebruikt.',false);
      return;
    }
    sendButton.disabled=true;
